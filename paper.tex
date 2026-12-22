@@ -1,0 +1,755 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\longratio}{5.2}      % Theorem 1.1 (a): D >= \longratio M
+\newcommand{\roundratio}{1.0514}  % Theorem 1.1 (b): D <= \roundratio M; the proof gives D < M/cos(18 degrees)
+\newcommand{\gain}{0.2}           % gain along the long direction, in units of W
+\newcommand{\slope}{0.23}         % bound for |x_T-x_S| on the interval J
+\newcommand{\bzero}{0.406}        % half length of the range of angles, radians
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xm}{x_{\min}}
+\newcommand{\xM}{x_{\max}}
+
+\title[The diameter of the heart]{On the diameter of the heart of a planar convex body}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+
+\subjclass[2020]{52A10, 52A40, 35J05, 35B38}
+\keywords{convex body, heart, minimal unfolded region, torsion function, first Dirichlet eigenfunction, moving planes}
+
+\begin{document}
+
+\begin{abstract}
+The heart of a convex body is the set of points that cannot be excluded by reflecting caps of the body into the body. It contains the maximum points of the torsion function and of the first Dirichlet eigenfunction. O'Hara asked in 2010 whether the diameter of the heart is always at most half the diameter of the body. We show that this holds, with strict inequality, for every planar convex body of diameter $D$ and minimal width $M$ with $D\ge\longratio\,M$ or $D\le\roundratio\,M$. In these two ranges this proves the conjecture of He, Li, Wu and Xie that the two maximum points are at most $D/2$ apart. For every planar convex body we show that the diameter of the heart is at most $\frac12\sqrt{D^2+3M^2}$. The proofs use only reflections and elementary plane geometry. The range between the two constants stays open.
+\end{abstract}
+
+\maketitle
+\markboth{THE DIAMETER OF THE HEART}{THE DIAMETER OF THE HEART}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $K\subset\R^2$ be a convex body, that is, a compact convex set with nonempty interior. For a unit vector $e$ and a real number $r$ consider the cap $\{z\in K: z\cdot e\ge r\}$ and reflect it in the line $\{z\cdot e=r\}$. We say that the cap \emph{folds} if its reflection lies in $K$. Let $R(e)$ be the smallest $r$ for which the cap folds. The \emph{heart} of $K$ is
+\[
+ H(K)=\{z\in K:\ z\cdot e\le R(e)\ \text{for every unit vector }e\}.
+\]
+This set was studied by Brasco, Magnanini and Salani~\cite{BMS11}, by Brasco and Magnanini~\cite{BM13}, and by O'Hara~\cite{OH12,OH15} as the \emph{minimal unfolded region}. It matters because maximum points of many functions attached to $K$ must lie in it. In particular, let $\Omega$ be the interior of $K$ and let $u$ be the torsion function, which solves $-\Delta u=1$ in $\Omega$ with $u=0$ on $\partial\Omega$, or the positive first Dirichlet eigenfunction of $\Omega$. By Alexandrov's reflection argument every maximum point of $u$ lies in $H(K)$; see Lemma~\ref{lem:pde}.
+
+O'Hara asked in 2010 whether
+\begin{equation}\label{eq:ohara}
+ \diam H(K)\le\tfrac12\diam K
+\end{equation}
+for every convex body~\cite[Problem~3.4]{OH12}; he poses the problem in every dimension $m\ge2$, and we consider only the plane. More recently He, Li, Wu and Xie~\cite{HLWX} compared the maximum point $P$ of the torsion function with the maximum point $Q$ of the first eigenfunction. They conjectured~\cite[Conjecture~1.3]{HLWX} that
+\begin{equation}\label{eq:conj}
+ |P-Q|\le\tfrac12\diam\Omega
+\end{equation}
+for every bounded planar convex domain $\Omega$. A positive answer to~\eqref{eq:ohara} in the plane implies~\eqref{eq:conj}. We prove both inequalities for bodies that are long compared with their width and for bodies whose width is nearly the same in every direction.
+
+\subsection{Results}
+Throughout, $D$ is the diameter of $K$ and $M$ its minimal width, the smallest distance between two parallel supporting lines. Clearly $D\ge M$.
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a planar convex body with diameter $D$ and minimal width $M$. Then $\diam H(K)<D/2$ in each of the following cases.
+\begin{enumerate}
+\item[(a)] $D\ge\longratio\,M$.
+\item[(b)] $D\le\roundratio\,M$.
+\end{enumerate}
+\end{theorem}
+
+In words, if a planar convex body is long and thin, or has nearly the same width in every direction, then any two points of its heart are closer to each other than half the diameter of the body.
+
+\begin{corollary}\label{cor:pde}
+Let $\Omega$ be a bounded planar convex domain with diameter $D$ and minimal width $M$, where $D\ge\longratio\,M$ or $D\le\roundratio\,M$. If $P$ is a maximum point of the torsion function of $\Omega$ and $Q$ a maximum point of its first Dirichlet eigenfunction, then $|P-Q|<D/2$.
+\end{corollary}
+
+Case (b) contains the bodies of constant width, for which $D=M$, and all bodies close to them. The number $1/2$ cannot be lowered in case (a), since~\cite[Theorem~1.2]{HLWX} gives thin domains for which $|P-Q|/D$ tends to $1/2$.
+
+The next two statements hold for every $K$. A \emph{double normal} of $K$ is a segment $TS$ with $T,S\in K$ such that the lines through $T$ and through $S$ orthogonal to $T-S$ both support $K$.
+
+\begin{theorem}\label{thm:normal}
+Let $n,v$ be orthogonal unit vectors, and let $T$ and $S$ be points of $K$ at which $z\cdot n$ attains its maximum and its minimum over $K$. Let $w$ be the width of $K$ in the direction $v$. Then for all $P,Q\in H(K)$
+\[
+ 2|(Q-P)\cdot v|\le w+|(T-S)\cdot v|.
+\]
+In particular $2|(Q-P)\cdot v|\le w$ if $TS$ is a double normal in the direction $n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:general}
+For every planar convex body, $\diam H(K)\le\frac12\sqrt{D^2+3M^2}$.
+\end{theorem}
+
+Theorem~\ref{thm:general} is weaker than~\eqref{eq:ohara}. It is what we can prove in the range $\roundratio\,M<D<\longratio\,M$.
+
+\subsection{What was known}
+Brasco, Magnanini and Salani~\cite[Corollary~4.7]{BMS11} bounded the width of the heart in a direction by the oscillation of the midpoints of the chords parallel to that direction. This bound is one of our tools (Lemma~\ref{lem:mid}); it is not compared there with the diameter or the minimal width of the body. Brasco and Magnanini~\cite[Theorems~3.5 and~4.2]{BM13} bounded the diameter of the heart from below by the largest distance between the centroid, the circumcentre and the mean incentre, and bounded the area of the heart of a triangle from above. For an acute triangle they showed that the heart lies in the triangle of the edge midpoints~\cite[Lemma~4.3]{BM13}, which has diameter $D/2$, so that~\eqref{eq:ohara} holds; see also~\cite[Example~3.4]{OH12} and~\cite[Example~2.5]{Sak16}, where the triangle only has to have no obtuse angle. If $K$ has a line of symmetry then the heart lies on that line, and~\eqref{eq:ohara} follows from the proof of~\cite[Proposition~5.1]{HLWX}. We know of no other case in which~\eqref{eq:ohara} or~\eqref{eq:conj} was proved.
+
+For long domains there are results of a different kind. Grieser and Jerison~\cite{GJ98} located the maximum point of the first eigenfunction of a convex planar domain, up to a distance comparable to the inradius, by means of an ordinary differential equation. Beck~\cite{Beck18} compared the torsion function with the first eigenfunction on convex domains of high eccentricity. The constants in~\cite{Beck18} are absolute but not explicit. Since $|P-Q|/D$ can be arbitrarily close to $1/2$ for thin domains, an error of the order of $M$ with an unknown constant does not decide~\eqref{eq:conj}.
+
+\subsection{Ideas of the proofs, and why the middle range resists}
+Let $P,Q$ be points of the heart and let $v$ be a direction close to that of $Q-P$. The cap to the left of a line slightly to the right of $P$ does not fold, and neither does the cap to the right of a line slightly to the left of $Q$. Each failure happens on the upper or on the lower side of $K$ (Figure~\ref{fig:long}, left). If both happen on the same side, then $2(Q-P)\cdot v$ is smaller than the width $w$ of $K$ in the direction $v$, by an amount that depends on the position of the highest or the lowest point of $K$. If they happen on opposite sides, the bound changes by the horizontal distance between the highest and the lowest point, with a sign. This is Lemma~\ref{lem:types}.
+
+For a long body we start with $v$ orthogonal to the direction of minimal width and turn $v$ until one of the two situations gives a gain of the order of $M$. The gain has to pay for the component of $Q-P$ orthogonal to $v$, which costs a term of the order of $M^2/D$. For large $D/M$ the gain wins. As $D/M$ falls, the range of angles that is needed grows, the width is no longer nearly constant over it, and the cost grows. With our constants the last inequality of the proof holds at $D=\longratio\,M$ with very little to spare.
+
+For a nearly round body we use only the direction $v$ of $Q-P$. If $|P-Q|\ge D/2$, then $P$ and $Q$ fail on opposite sides, and each failure gives a line with $K$ on one side of it. The width of $K$ orthogonal to one of these lines produces a high point $T$ of $K$. Together with the two points whose reflections leave $K$ it nearly forms an equilateral triangle with side $D$ (Figure~\ref{fig:round}). Since $K$ lies within distance $D$ of these three points and on one side of the other line, it is too narrow in the direction orthogonal to that line. The limit of this argument is $M=D\cos18^\circ$, that is $D/M=1.0514\ldots$ (Remark~\ref{rem:sharp}). To go further one has to use other directions as well.
+
+Section~\ref{sec:heart} contains the facts about the heart that we use. Theorems~\ref{thm:normal} and~\ref{thm:general} are proved in Section~\ref{sec:types}, and the two cases of Theorem~\ref{thm:main} in Sections~\ref{sec:long} and~\ref{sec:round}. Section~\ref{sec:example} works out one quadrilateral. Section~\ref{sec:middle} describes what is seen numerically between the two ranges, and Section~\ref{sec:open} lists open problems.
+
+\section{The heart}\label{sec:heart}
+
+\begin{lemma}\label{lem:fold}
+\begin{enumerate}
+\item[(i)] If the cap $\{z\in K:z\cdot e\ge r\}$ folds and $r'>r$, then the cap $\{z\in K:z\cdot e\ge r'\}$ folds.
+\item[(ii)] Let $P\in H(K)$, let $v$ be a unit vector and $t>P\cdot v$. Then the cap $\{z\in K:z\cdot v\le t\}$ does not fold. In the same way the cap $\{z\in K:z\cdot v\ge t\}$ does not fold if $t<P\cdot v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $z\in K$ and $z\cdot e\ge r'$, the reflection of $z$ in $\{z\cdot e=r'\}$ lies on the segment between $z$ and the reflection of $z$ in $\{z\cdot e=r\}$. Both ends of this segment lie in $K$.
+
+(ii) Take $e=-v$ and $r=-t$, so that $r<P\cdot e$. If the cap $\{z\cdot e\ge r\}$ folded, then $R(e)\le r<P\cdot e$, against $P\in H(K)$. The second statement is the first one for $-v$.
+\end{proof}
+
+By compactness of $K$ the set of $r$ for which the cap folds is closed, so the minimum $R(e)$ exists. By (i), all caps with $r\ge R(e)$ fold.
+
+The next lemma is the only place where differential equations enter. It is well known~\cite{BMS11,BM13}. We give the short proof in order to keep the paper self-contained; it does not need the uniqueness of the maximum point.
+
+\begin{lemma}\label{lem:pde}
+Let $\Omega$ be the interior of $K$ and let $u$ be the torsion function or the positive first Dirichlet eigenfunction of $\Omega$. Then every maximum point of $u$ lies in $H(K)$.
+\end{lemma}
+
+\begin{proof}
+Write $-\Delta u=1$ or $-\Delta u=\lambda u$, where $\lambda$ is the first eigenvalue of $\Omega$. The function $u$ is positive in $\Omega$, continuous on $K$, and zero on $\partial\Omega$. Fix $e$, let $r>R(e)$, and let $z_0\in\Omega$ with $z_0\cdot e=r$. We show that $\partial_eu(z_0)<0$. Then $u$ has no critical point in $\Omega\cap\{z\cdot e>R(e)\}$, and since $e$ is arbitrary the lemma follows.
+
+Put $G=\{z\in\Omega:z\cdot e>r\}$, a nonempty convex open set, and denote by $z'$ the reflection of $z$ in $\{z\cdot e=r\}$. The cap at $r$ folds, so the reflection of $G$ is an open subset of $K$ and hence lies in $\Omega$. Let $\omega(z)=u(z')-u(z)$ on the closure of $G$. Then $\omega=0$ where $z\cdot e=r$, and $\omega=u(z')\ge0$ on the rest of $\partial G$. Moreover $-\Delta\omega=c\,\omega$ in $G$, with $c=0$ or $c=\lambda$. The negative part $\omega^-$ lies in $H^1_0(G)$, and testing the equation with it gives
+\[
+ \int_G|\nabla\omega^-|^2=c\int_G(\omega^-)^2 .
+\]
+The set $\Omega\setminus G$ has nonempty interior, so the first Dirichlet eigenvalue of $G$ is larger than $\lambda$. Hence $\omega^-=0$, that is, $\omega\ge0$. So $-\Delta\omega\ge0$, and by the strong maximum principle either $\omega>0$ in $G$ or $\omega=0$ in $G$.
+
+The second case is impossible. Take a point $\zeta\in G$ and follow the ray from $\zeta$ in the direction $e$ to its last point $z$ in $K$. Then $z\in\partial\Omega$, and $\omega(z)=0$ gives $u(z')=0$, so $z'\in\partial\Omega$. The line through $z$ and $z'$ meets $\Omega$ in $\zeta$, so its intersection with $K$ is exactly the segment from $z'$ to $z$. But if $R(e)<r_1<r$, the reflection of $z$ in $\{z\cdot e=r_1\}$ lies in $K$, on this line and beyond $z'$, a contradiction.
+
+So $\omega>0$ in $G$ and $\omega(z_0)=0$. Near $z_0$ the boundary of $G$ is a straight segment and $\omega$ is smooth up to it, so Hopf's lemma gives $\partial_e\omega(z_0)>0$. Since $\partial_e\omega(z_0)=-2\partial_eu(z_0)$, the claim follows.
+\end{proof}
+
+Corollary~\ref{cor:pde} follows from Theorem~\ref{thm:main} and Lemma~\ref{lem:pde}.
+
+For the rest of the paper we use coordinates adapted to a direction. For an angle $b$ let
+\[
+ v=v_b=(\cos b,\sin b),\qquad n=n_b=(-\sin b,\cos b),
+\]
+and write points as $z=xv+yn$. We call this the \emph{frame} $b$. In it
+\[
+ K=\{(x,y):\ \xm\le x\le\xM,\ l(x)\le y\le u(x)\}
+\]
+with $u$ concave, $l$ convex, and both continuous on $[\xm,\xM]$. Let
+\[
+ w=\xM-\xm,\qquad W=\max u-\min l
+\]
+be the widths of $K$ in the directions $v$ and $n$. A \emph{top point} $T$ is a point of $K$ with $y=\max u$, a \emph{bottom point} $S$ one with $y=\min l$, and $x_T,x_S$ are their first coordinates. There may be several top or bottom points.
+
+\begin{lemma}[midpoints of chords, {\cite[Corollary~4.7]{BMS11}}]\label{lem:mid}
+In every frame, every point $(x,y)$ of $H(K)$ satisfies $\min(u+l)\le2y\le\max(u+l)$.
+\end{lemma}
+
+\begin{proof}
+Let $2m=\max(u+l)$. If $(x,y)\in K$ and $y\ge m$, then $2m-y\le y\le u(x)$ and $2m-y\ge2m-u(x)\ge l(x)$. So the cap $\{y\ge m\}$ folds, and $y\le m$ on $H(K)$ by Lemma~\ref{lem:fold}(ii). The other inequality follows by turning the picture upside down.
+\end{proof}
+
+\section{Reflections that fail}\label{sec:types}
+
+\subsection{Four types of failure}
+Fix $P,Q\in H(K)$, a number $\eps>0$ and a frame. Put
+\[
+ \lambda=P\cdot v+\eps,\qquad\mu=Q\cdot v-\eps .
+\]
+By Lemma~\ref{lem:fold}(ii) the cap $\{x\le\lambda\}$ does not fold. So there is a point $(x_1,y_1)\in K$ with $x_1<\lambda$ whose reflection $(r_1,y_1)$, $r_1=2\lambda-x_1$, is not in $K$. The line $\{x=r_1\}$ meets $K$ in a segment or not at all, so $K$ misses at least one of the two closed vertical rays that start at $(r_1,y_1)$. We say that \emph{$P$ fails up} if for some choice of $(x_1,y_1)$ it misses the ray going up, and that \emph{$P$ fails down} if for some choice it misses the ray going down. Both may be true. With the convention $u=-\infty$, $l=+\infty$ outside $[\xm,\xM]$, failing up gives
+\begin{equation}\label{eq:pup}
+ u(r_1)<y_1\le u(x_1),\qquad x_1<\lambda<r_1=2\lambda-x_1 .
+\end{equation}
+In the same way the cap $\{x\ge\mu\}$ does not fold, and if $Q$ fails up there is $x_2\in[\xm,\xM]$ with
+\begin{equation}\label{eq:qup}
+ u(r_2)<u(x_2),\qquad r_2=2\mu-x_2<\mu<x_2 .
+\end{equation}
+For failures down, replace $u$ by $-l$.
+
+For a fixed point $z\in K$ the condition that $z$ shows the failure of $P$ upwards is open in the angle $b$, because $K$ is compact. Hence, for fixed $\eps$, the angles at which $P$ fails up form an open set, and so do those for the other three kinds of failure. Every angle belongs to at least one of the two sets for $P$ and to at least one of the two sets for $Q$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.98]
+ % left panel: P fails up
+ \begin{scope}
+  \draw[thick] (0,0.6)--(1.2,1.8)--(3,2.1)--(7,0.9)--(5.5,0.1)--(2.5,0)--cycle;
+  \draw[dashed] (3.6,-0.35)--(3.6,2.65);
+  \node[below] at (3.6,-0.35) {$x=\lambda$};
+  \draw[dotted,thick] (2.4,1.9)--(4.8,1.9);
+  \fill (2.4,1.9) circle (1.4pt) node[below] {$(x_1,y_1)$};
+  \draw[fill=white] (4.8,1.9) circle (1.4pt);
+  \node[right] at (4.85,1.95) {$(r_1,y_1)$};
+  \draw[->] (4.8,1.97)--(4.8,2.75);
+  \fill (3,2.1) circle (1.4pt) node[above] {$T$};
+  \fill (2.5,0) circle (1.4pt) node[below] {$S$};
+  \fill (3.4,0.9) circle (1.4pt) node[left] {$P$};
+  \node at (5.6,0.75) {$K$};
+ \end{scope}
+ % right panel: corner fold
+ \begin{scope}[xshift=8.6cm,yshift=0.1cm,scale=2.3]
+  \fill[gray!45] (0,0.2)--(0.118,0.672)--(0.7592,0.0308)--(0.4,0)--cycle;
+  \fill[gray!18] (0.118,0.672)--(0.59,0.79)--(0.79,0.39)--(0.7592,0.0308)--cycle;
+  \draw[thick] (2.6,0.546)--(0.2,1)--(0,0.2)--(0.4,0)--(2.6,0.1886);
+  \draw[dashed] (-0.08,0.87)--(0.94,-0.15);
+  \fill (0.2,1) circle (0.6pt) node[above] {$T$};
+  \fill (0.4,0) circle (0.6pt) node[below] {$S$};
+  \node at (1.6,0.42) {$K$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: $P$ fails up. The reflection of $(x_1,y_1)$ in the line $x=\lambda$ lies above $K$, and this is possible only if the top point $T$ lies to the left of $r_1$. Right: the corner lemma. If $T$ and $S$ are both near the left end of a long body, the dark cap folds onto the light region inside $K$, so the heart stays away from that end.}
+\label{fig:long}
+\end{figure}
+
+\begin{lemma}\label{lem:types}
+Let $T$ be any top point and $S$ any bottom point.
+\begin{enumerate}
+\item[(i)] If $P$ fails up, then $x_T<r_1$, and so $2\lambda>x_T+x_1\ge x_T+\xm$. If $Q$ fails up, then $x_T>r_2$, and so $2\mu<x_T+x_2\le x_T+\xM$. For failures down the same holds with $x_S$ in place of $x_T$.
+\item[(ii)] If $P$ fails up and $Q$ fails down, then $2(\mu-\lambda)<w-(x_T-x_S)$. If $P$ fails down and $Q$ fails up, then $2(\mu-\lambda)<w-(x_S-x_T)$.
+\item[(iii)] If $P$ and $Q$ both fail up, then $2(\mu-\lambda)<w-\min(x_T-\xm,\xM-x_T)$. If both fail down, the same holds with $x_S$ in place of $x_T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Suppose $x_T\ge r_1$. Then $\xm\le x_1<r_1\le x_T$, and the concave function $u$, which has its maximum at $x_T$, is nondecreasing on $[x_1,r_1]$. So $u(r_1)\ge u(x_1)$, against~\eqref{eq:pup}. The statement for $Q$ is the mirror image.
+
+(ii) Subtract the inequalities in (i).
+
+(iii) Suppose that $x_1\le r_2$ and $r_1\le x_2$. By (i), $x_1\le r_2<x_T$, and $u$ is nondecreasing to the left of $x_T$, so $u(r_2)\ge u(x_1)$. Also $x_T<r_1\le x_2$, and $u$ is nonincreasing to the right of $x_T$, so $u(r_1)\ge u(x_2)$. With~\eqref{eq:pup} and~\eqref{eq:qup},
+\[
+ u(r_1)\ge u(x_2)>u(r_2)\ge u(x_1)>u(r_1),
+\]
+a contradiction. So $x_1>r_2$ or $r_1>x_2$.
+
+If $x_1>r_2$, then $2\mu=x_2+r_2<x_2+x_1$, while $2\lambda>x_T+x_1$ by (i). So $2(\mu-\lambda)<x_2-x_T\le\xM-x_T=w-(x_T-\xm)$. If $r_1>x_2$, then $2\lambda=x_1+r_1>x_1+x_2$, while $2\mu<x_T+x_2$. So $2(\mu-\lambda)<x_T-x_1\le x_T-\xm=w-(\xM-x_T)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:normal}}
+Take the frame with the given $v$ and $n$. For every $\eps>0$ Lemma~\ref{lem:types} gives $2(\mu-\lambda)<w+|x_T-x_S|$, by (iii) if $P$ and $Q$ fail on the same side and by (ii) otherwise. Since $2(\mu-\lambda)=2(Q-P)\cdot v-4\eps$, letting $\eps\to0$ gives $2(Q-P)\cdot v\le w+|x_T-x_S|$. Exchange $P$ and $Q$ to obtain the absolute value. If $TS$ is a double normal in the direction $n$, then $x_T=x_S$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:general}}
+Choose the frame so that $W=M$. It is a standard fact, proved again in Lemma~\ref{lem:width}(ii) below, that $K$ has a double normal in the direction of minimal width. By Theorem~\ref{thm:normal}, $2|(Q-P)\cdot v|\le w$ for $P,Q\in H(K)$.
+
+For the other component, $\max(u+l)\le\max u+\max l$ and $\min(u+l)\ge\min u+\min l$. With $d=\max(0,\max l-\min u)$, Lemma~\ref{lem:mid} gives
+\[
+ 2|(Q-P)\cdot n|\le\max(u+l)-\min(u+l)\le M+d .
+\]
+Clearly $d\le M$. We claim that $w^2+d^2\le D^2$. The convex function $l$ has its maximum, and the concave function $u$ its minimum, at an end of $[\xm,\xM]$. If this is the same end, then $\max l\le\min u$ and $d=0$. If these are opposite ends and $d>0$, then $K$ contains two points, one with $x=\xm$ and one with $x=\xM$, whose heights differ by $d$. This proves the claim. Therefore
+\[
+ 4|P-Q|^2\le w^2+(M+d)^2=w^2+d^2+M^2+2Md\le D^2+3M^2 .
+\]
+This proves the theorem.\qed
+
+\section{Long bodies}\label{sec:long}
+
+In this section we prove Theorem~\ref{thm:main}(a).
+
+\subsection{The width as a function of the angle}
+Let $W(b)$ and $w(b)$ be the widths of $K$ in the directions $n_b$ and $v_b$.
+
+\begin{lemma}\label{lem:width}
+\begin{enumerate}
+\item[(i)] $W$ is Lipschitz, and wherever it is differentiable $W'(b)=x_S-x_T$ for every choice of a top point $T$ and a bottom point $S$ in the frame $b$.
+\item[(ii)] If $W$ has a minimum at $b$, then in the frame $b$ there are a top point $T$ and a bottom point $S$ with $x_T=x_S$.
+\item[(iii)] Let $W$ have its minimum at $0$, and let $0<b<\pi/2$. Then $x_T-x_S\le\tan(b/2)\,W(0)$ for all top points $T$ and bottom points $S$ in the frame $b$. For $-\pi/2<b<0$ one has $x_S-x_T\le\tan(|b|/2)\,W(0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $W(b)=\max\{z\cdot n_b:z\in K-K\}$, and the points where the maximum is attained are exactly the differences $T-S$. As a maximum of a compact family of smooth functions, $W$ is Lipschitz and has one-sided derivatives, which are the largest (on the right) and the smallest (on the left) value of $(T-S)\cdot\frac{d}{db}n_b=-(T-S)\cdot v_b=x_S-x_T$. This gives (i). The top points form a point or a segment, and so do the bottom points, and $T$ and $S$ can be chosen independently. So the values of $x_S-x_T$ fill the whole interval between the left and the right derivative. At a minimum this interval contains $0$, which is (ii).
+
+(iii) Note that $n_0=\cos b\,n_b+\sin b\,v_b$. For $0<b<\pi/2$ this gives
+\[
+ W(0)\ge(T-S)\cdot n_0=W(b)\cos b+(x_T-x_S)\sin b\ge W(0)\cos b+(x_T-x_S)\sin b,
+\]
+and $(1-\cos b)/\sin b=\tan(b/2)$. The case $b<0$ is the mirror image.
+\end{proof}
+
+\subsection{A tilted fold}
+In the frame $b$ the component of $Q-P$ along $n$ can be large if $K$ is tilted in this frame. The next lemma replaces $n$ by a direction adapted to a long chord of $K$, and at the same time improves the bound $w\le D$.
+
+\begin{lemma}\label{lem:tilt}
+Fix a frame. Let $z=B-A$ with $A,B\in K$ maximise $|z|+z\cdot v$ over $K-K$, and let $2\varphi$ be the angle from $v$ to $z$. Then $|2\varphi|\le\pi/2$. Let $v_\varphi$ and $n_\varphi$ be $v$ and $n$ turned by $\varphi$. For all $P,Q\in H(K)$
+\begin{enumerate}
+\item[(i)] $2|(Q-P)\cdot n_\varphi|\le W/\cos\varphi$,
+\item[(ii)] $w\le|z|\cos^2\varphi\le D\cos^2\varphi$,
+\item[(iii)] $|\tan\varphi|\le W/(2w)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $-z\in K-K$ as well, $z\cdot v\ge0$, so $|2\varphi|\le\pi/2$. For $z'\in K-K$ at the angle $\alpha$ from $v$,
+\begin{align*}
+ 2\cos\varphi\,(z'\cdot v_\varphi)&=2|z'|\cos\varphi\cos(\alpha-\varphi)=|z'|\bigl(\cos\alpha+\cos(\alpha-2\varphi)\bigr)\\
+ &\le|z'|+z'\cdot v\le|z|+z\cdot v=2\cos\varphi\,(z\cdot v_\varphi).
+\end{align*}
+So $z\cdot v_\varphi$ is the width of $K$ in the direction $v_\varphi$, and in the frame turned by $\varphi$ the points $A$ and $B$ are a leftmost and a rightmost point of $K$.
+
+Choose $z'\in K-K$ with $z'\cdot v=w$. Then $2w\le|z'|+z'\cdot v\le|z|+z\cdot v=2|z|\cos^2\varphi$, which is (ii). Since $|z||\sin2\varphi|=|z\cdot n|\le W$,
+\[
+ |\tan\varphi|=\frac{|\sin2\varphi|}{2\cos^2\varphi}\le\frac{W}{2|z|\cos^2\varphi}\le\frac{W}{2w},
+\]
+which is (iii).
+
+(i) Write points as $xv_\varphi+yn_\varphi$, and let $\bar u,\bar l$ be the upper and the lower boundary function of $K$ in these coordinates. We have $v_\varphi\cdot n=\sin\varphi$ and $n_\varphi\cdot n=\cos\varphi$. So the strip $\{c\le z\cdot n\le c+W\}$ of width $W$ that contains $K$ is given by
+\[
+ \frac{c}{\cos\varphi}\le y+x\tan\varphi\le\frac{c+W}{\cos\varphi}.
+\]
+The segment $AB$ extends over the whole $x$-range of $K$ and makes the angle $\varphi$ with $v_\varphi$. So it has an equation $y=a+x\tan\varphi$, and $\bar l(x)\le a+x\tan\varphi\le\bar u(x)$. Use the upper bound of the strip for $\bar u$ and the chord for $\bar l$, and then the lower bound of the strip for $\bar l$ and the chord for $\bar u$. The terms $x\tan\varphi$ cancel, and
+\[
+ \frac{c}{\cos\varphi}+a\le\bar u+\bar l\le\frac{c+W}{\cos\varphi}+a .
+\]
+Now (i) follows from Lemma~\ref{lem:mid}.
+\end{proof}
+
+\subsection{A corner that folds}
+
+\begin{lemma}\label{lem:corner}
+Suppose that in some frame $\xm=0$ and $w\ge3.9\,W$, and that for some top point $T$ and bottom point $S$ one of $x_T,x_S$ is at most $\gain\,W$ and the other at most $0.43\,W$. Then every point $(p,p')$ of $H(K)$ has $p\ge\gain\,W$. The mirror statement holds at the right end of $K$.
+\end{lemma}
+
+\begin{proof}
+Scale so that $W=1$, and shift so that $\min l=0$ and $\max u=1$. Then $w\ge3.9$ and $0\le y\le1$ on $K$. Turning the picture upside down if necessary, let $x_T\le0.2$ and $x_S\le0.43$. Suppose that $(p,p')\in H(K)$ and $p<0.2$. We show that some cap folds whose line leaves $(p,p')$ strictly on the side of the cap. This contradicts Lemma~\ref{lem:fold}(ii).
+
+We use two facts. For $0\le s<w$ the convex function $l$ has slopes at most $(l(w)-l(s))/(w-s)\le1/(w-s)$ on $[0,s]$. For $q\ge x_T$ the graph of $u$ lies above the chord from $(x_T,1)$ to $(w,u(w))$, where $u(w)\ge0$, so $u(q)\ge(w-q)/(w-x_T)\ge1-q/w$.
+
+\emph{Case 1: $p'\le0.59$.} Consider the cap $\{x+y\le0.79\}$; we have $p+p'<0.79$. The reflection takes a point $(x,y)$ of the cap to $(q,y^*)=(0.79-y,\,0.79-x)$, where $0\le x\le q\le0.79$ and $y\le y^*\le0.79$, and $q-x=y^*-y$. If $q=x$ the point is on the line of reflection. Let $q>x$.
+
+The slopes of $l$ on $[0,0.79]$ are at most $1/3.11<1$, so $l(q)\le l(x)+q-x\le y+q-x=y^*$.
+
+If $q\le x_T$, then $1-y\ge0.21+x>x_T-x$, and by concavity
+\[
+ u(q)\ge y+(1-y)\frac{q-x}{x_T-x}\ge y+q-x=y^* .
+\]
+If $q>x_T$, then $u(q)\ge1-0.79/3.9>0.797>0.79\ge y^*$. So $(q,y^*)\in K$, and the cap folds.
+
+\emph{Case 2: $p'>0.59$.} Turn the picture upside down. Now the point of $H(K)$ has height $p'<0.41$, and the top point, which was the bottom point before, has $x_T\le0.43$. Consider the cap $\{x+0.7y\le0.487\}$; we have $p+0.7p'<0.2+0.287=0.487$. The reflection takes a point $(x,y)$ of the cap to
+\[
+ (q,y^*)=(x+\sigma,\ y+0.7\sigma),\qquad\sigma=\frac{2(0.487-x-0.7y)}{1.49}\ge0 ,
+\]
+because $1+0.7^2=1.49$. The cap lies in the triangle $x\ge0$, $y\ge0$, $x+0.7y\le0.487$, whose vertices $(0,0)$, $(0.487,0)$ and $(0,0.487/0.7)$ are taken to $(0.6536\ldots,0.4575\ldots)$, $(0.487,0)$ and $(0,0.6957\ldots)$. Since $q$ and $y^*$ are affine functions of $(x,y)$, we get $q\le0.654$ and $y^*\le0.696$. Let $\sigma>0$.
+
+The slopes of $l$ on $[0,0.654]$ are at most $1/3.246<0.7$, so $l(q)\le l(x)+0.7\sigma\le y^*$.
+
+If $q\le x_T$, then $y\le(0.487-x)/0.7$ gives $1-y>0.304+x>0.301\ge0.7(x_T-x)$, and by concavity $u(q)\ge y+(1-y)\sigma/(x_T-x)\ge y+0.7\sigma=y^*$.
+
+If $q>x_T$, then $u(q)\ge1-0.654/3.9>0.83>y^*$. So the cap folds.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}(a)}\label{ssec:long}
+Scale so that $M=1$, and turn the coordinates so that $W$ has its minimum at $b=0$, so $W(0)=1$. Let $D\ge\longratio$. Since $K$ lies in a rectangle with sides $w(0)$ and $1$, we have $w(0)^2\ge D^2-1\ge26.04$, so $L:=w(0)\ge5.1029$. Take $A,B\in K$ with $B-A=(L,h)$; then $|h|\le1$.
+
+\emph{Step 1: the range of angles.} Put $k=\slope$ and $b_0=\bzero$ (radians). We have $\sin b_0=0.39493\ldots$ and $\cos b_0=0.91871\ldots$, so
+\begin{equation}\label{eq:range}
+ W(b_0)\ge|(B-A)\cdot n_{b_0}|\ge L\sin b_0-\cos b_0>1.096>1.0934>1+kb_0 .
+\end{equation}
+Let $b_+$ be the smallest $b\in[0,b_0]$ for which there are a top point $T$ and a bottom point $S$ in the frame $b$ with $x_S-x_T\ge k$. It exists. Indeed, if there were no such $b$, then $W'<k$ almost everywhere on $[0,b_0]$ by Lemma~\ref{lem:width}(i), and $W(b_0)\le1+kb_0$, against~\eqref{eq:range}. Moreover the set of such $b$ is closed, since limits of top points are top points and limits of bottom points are bottom points. In the same way let $b_-$ be the largest $b\in[-b_0,0]$ for which there are $T$ and $S$ with $x_T-x_S\ge k$. Put $J=[b_-,b_+]$. It may happen that $b_+=0$ or $b_-=0$, and $J$ may be a single point.
+
+We have $W'<k$ almost everywhere on $[0,b_+]$ and $W'>-k$ almost everywhere on $[b_-,0]$. Hence on $J$
+\begin{equation}\label{eq:J}
+ 1\le W\le1+kb_0<1.0934,\qquad w\ge(B-A)\cdot v_b\ge L\cos b_0-\sin b_0>4.293,\qquad w>3.92\,W .
+\end{equation}
+
+\emph{Step 2: a good choice of $T$ and $S$.} For every $b\in J$ there are a top point $T$ and a bottom point $S$ with $|x_T-x_S|\le k$. For $b=0$ this is Lemma~\ref{lem:width}(ii). Let $0<b\le b_+$. For $0\le t<b$ all choices in the frame $t$ satisfy $x_S-x_T<k$. Let $t\to b$ and pass to a limit of top and bottom points. This gives $T$ and $S$ in the frame $b$ with $x_S-x_T\le k$. By Lemma~\ref{lem:width}(iii), $x_T-x_S\le\tan(b_0/2)<0.21<k$. Negative $b$ are treated in the same way.
+
+\emph{Step 3: the sign.} Suppose that there are $P,Q\in H(K)$ with $\varrho:=2|Q-P|\ge D$. Let $b\in J$ and let $\varphi$ be the angle of Lemma~\ref{lem:tilt} in the frame $b$. By (iii) of that lemma and~\eqref{eq:J},
+\begin{equation}\label{eq:t}
+ |\tan\varphi|\le\frac{W}{2w}<\frac1{7.84}<0.1276 .
+\end{equation}
+If $(Q-P)\cdot v_b=0$, then $|(Q-P)\cdot n_\varphi|=|Q-P|\cos\varphi$, and Lemma~\ref{lem:tilt}(i) gives $\varrho\le W/\cos^2\varphi=W(1+\tan^2\varphi)<1.2$, which is less than $D$. So $(Q-P)\cdot v_b$ does not vanish on the interval $J$, and we may name the points so that $(Q-P)\cdot v_b>0$ on $J$.
+
+\emph{Step 4: the gain.} We claim that there is $b\in J$ with
+\begin{equation}\label{eq:gain}
+ 2(Q-P)\cdot v_b\le w(b)-\gain\,W(b).
+\end{equation}
+Since $J$ is compact and $w,W$ are continuous, it is enough to find for every $\eps>0$ an angle $b\in J$ with $2(Q-P)\cdot v_b\le w-0.2W+4\eps$. Fix $\eps$ and use the terms of Section~\ref{sec:types}. Recall that $2(Q-P)\cdot v_b=2(\mu-\lambda)+4\eps$.
+
+Suppose first that at some $b\in J$ both points fail up or both fail down. Turning the picture upside down if necessary, let both fail up. Choose $T$ and $S$ as in Step~2 and shift so that $\xm=0$.
+\begin{itemize}
+\item If $0.2W\le x_T\le w-0.2W$, then Lemma~\ref{lem:types}(iii) gives $2(\mu-\lambda)<w-0.2W$.
+\item If $x_T<0.2W$, then $x_S<0.2W+0.23\le0.43W$, because $W\ge1$. By Lemma~\ref{lem:corner}, $P\cdot v_b\ge0.2W$. By Lemma~\ref{lem:types}(i), $2\mu<x_T+w<w+0.2W$, that is, $2Q\cdot v_b<w+0.2W+2\eps$. So $2(Q-P)\cdot v_b<w-0.2W+2\eps$.
+\item If $x_T>w-0.2W$, then the mirror form of Lemma~\ref{lem:corner} gives $Q\cdot v_b\le w-0.2W$, and Lemma~\ref{lem:types}(i) gives $2\lambda>x_T>w-0.2W$. Again $2(Q-P)\cdot v_b<w-0.2W+2\eps$.
+\end{itemize}
+
+Suppose now that there is no such $b$. Let $J_1$ be the set of $b\in J$ at which $P$ fails up and $Q$ fails down, and $J_2$ the set at which $P$ fails down and $Q$ fails up. Both are open in $J$, and together they cover $J$. They are disjoint, since at a common point both $P$ and $Q$ would fail up. As $J$ is connected, $J_1=J$ or $J_2=J$. If $J_1=J$, take $b=b_-$ and $T,S$ with $x_T-x_S\ge k$. If $J_2=J$, take $b=b_+$ and $T,S$ with $x_S-x_T\ge k$. In both cases Lemma~\ref{lem:types}(ii) gives $2(\mu-\lambda)<w-k$. By~\eqref{eq:J}, $0.2W<0.2187<k$, so $2(Q-P)\cdot v_b<w-0.2W+4\eps$. This proves~\eqref{eq:gain}.
+
+\emph{Step 5: conclusion.} Let $b$ be as in~\eqref{eq:gain}, and $\varphi$ as in Lemma~\ref{lem:tilt} for this frame. Reflecting $K$ in the line through the origin in the direction $v_b$, we may assume $\varphi\ge0$. Put
+\[
+ t=\tan\varphi,\qquad c=\cos^2\varphi=\frac1{1+t^2},\qquad g=\frac WD .
+\]
+By~\eqref{eq:t} and~\eqref{eq:J}, $0\le t<0.1276$ and $0<g<1.0934/5.2<g_1:=0.21028$. Let $\rho\in(-\pi/2,\pi/2)$ be the angle from $v_b$ to $Q-P$. Since $\varrho\ge D$, Lemma~\ref{lem:tilt}(i) gives $|\sin(\rho-\varphi)|\le g/\cos\varphi$. If $\cos(\rho-\varphi)$ were negative, then $\rho<\varphi-\pi/2$ and $|\sin(\rho-\varphi)|\ge\cos\varphi>g/\cos\varphi$, which is not the case. So $\cos(\rho-\varphi)\ge\sqrt{1-g^2/c}$, and
+\[
+ \cos\rho=\cos\varphi\cos(\rho-\varphi)-\sin\varphi\sin(\rho-\varphi)\ge\sqrt{c-g^2}-gt .
+\]
+On the other hand~\eqref{eq:gain} and Lemma~\ref{lem:tilt}(ii) give
+\[
+ \cos\rho\le\frac{w-0.2W}{\varrho}\le\frac{w-0.2W}{D}\le c-0.2g .
+\]
+Hence
+\[
+ F(t,g):=\sqrt{c-g^2}-gt-c+0.2g\le0 .
+\]
+We show that this is false. For fixed $t$ the function $F$ is concave in $g$, and $F(t,0)=\sqrt c-c\ge0$. So it is enough to show $F(t,g_1)>0$. Since $dc/dt=-2tc^2$,
+\[
+ \frac{\partial F}{\partial t}(t,g_1)=2tc^2\Bigl(1-\frac1{2\sqrt{c-g_1^2}}\Bigr)-g_1\le t-g_1<0 ,
+\]
+because $\sqrt{c-g_1^2}<1$. So $F(t,g_1)\ge F(0.1276,g_1)$. For $t=0.1276$ we have $c=0.98397\ldots$, $\sqrt{c-g_1^2}=0.96941\ldots$, $g_1t=0.02683\ldots$ and $0.2g_1=0.042056$, which gives $F(0.1276,g_1)>0.0006$. This contradiction shows that $2|Q-P|<D$ for all $P,Q\in H(K)$. As $H(K)$ is compact, $\diam H(K)<D/2$. \qed
+
+\section{Nearly round bodies}\label{sec:round}
+
+In this section we prove a slightly stronger form of Theorem~\ref{thm:main}(b). All angles are in degrees.
+
+\begin{proposition}\label{prop:round}
+If $M>D\cos18^\circ$, then $\diam H(K)<D/2$.
+\end{proposition}
+
+Since $1/\roundratio=0.95111\ldots$ and $\cos18^\circ=0.95105\ldots$, this contains Theorem~\ref{thm:main}(b). For the proof scale so that $D=1$, and write $M=\cos\eta$ with $0\le\eta<18$. In particular $M>0.951$. Write $E(s)=(\cos s,\sin s)$ for the unit vector at the angle $s$. We assume that there are $P,Q\in H(K)$ with $|P-Q|\ge1/2$ and derive a contradiction. Since $H(K)$ is compact, this proves the proposition. Since $H(K)$ is convex, we may take $|P-Q|=1/2$. We use the frame in which $v$ is the direction of $Q-P$, so that $(Q-P)\cdot v=1/2$.
+
+\subsection{Two points and two lines}
+For $\eps>0$ let $(x_1,y_1)$ and $(x_2,y_2)$ be points of $K$ that show the failure of $P$ and of $Q$ as in Section~\ref{sec:types}, with reflections $(r_1,y_1)$ and $(r_2,y_2)$.
+
+Suppose that $P$ fails up. The closed ray going up from $(r_1,y_1)$ does not meet the compact convex set $K$, so a line separates them. We move this line parallel to itself until it passes through $(r_1,y_1)$. So there is an angle $\omega$ with
+\begin{equation}\label{eq:U}
+ z\cdot E(\omega)\le(r_1,y_1)\cdot E(\omega)\qquad(z\in K),\qquad0\le\omega\le90 .
+\end{equation}
+Here $\sin\omega\ge0$ because the ray lies on the other side of the line, and $\cos\omega\ge0$ because $(x_1,y_1)\in K$ and $x_1<r_1$. In the same way, if $Q$ fails down there is an angle $\psi$ with
+\begin{equation}\label{eq:L}
+ z\cdot E(\psi)\ge(r_2,y_2)\cdot E(\psi)\qquad(z\in K),\qquad0\le\psi\le90 .
+\end{equation}
+If $Q$ fails up, there is a line through $(r_2,y_2)$ which is vertical or has slope at least $0$, and $K$ lies on the side of it that does not contain the ray going up.
+
+Let $\eps\to0$ along a sequence for which the types of the two failures do not change and the points and lines converge. The limits, for which we keep the notation, satisfy the same relations with weak inequalities, and
+\begin{equation}\label{eq:sum}
+ x_2+r_2-x_1-r_1=2(Q-P)\cdot v=1,\qquad x_1\le r_1,\qquad r_2\le x_2 .
+\end{equation}
+
+\emph{The two failures are of opposite types.} Suppose that both are up; if both are down, reflect the picture in the $x$-axis. The proof of Lemma~\ref{lem:types}(iii) shows that $x_1>r_2$ or $r_1>x_2$ before the limit, so $x_1\ge r_2$ or $r_1\ge x_2$ in the limit. In the first case $1\le x_2-r_1\le x_2-x_1\le1$, so $r_1=x_1$ and $x_2=x_1+1$, and $y_1=y_2$ because the two points have distance at most $1$. The line in~\eqref{eq:U} then passes through $(x_1,y_1)$, and it is horizontal, since $(x_1+1,y_1)\in K$ gives $\cos\omega\le0$. In the second case $1\le r_2-x_1\le x_2-x_1\le1$, and in the same way $x_2=x_1+1$, $y_1=y_2$, and the line belonging to $Q$ is horizontal. In both cases $K$ lies in $\{y\le y_1\}$ and within distance $1$ of the two points $(x_1,y_1)$ and $(x_1+1,y_1)$. So its height is at most $\sqrt3/2<M$, which is impossible.
+
+After a reflection in the $x$-axis we may therefore assume that $P$ fails up and $Q$ fails down. Choose the origin so that the two points are
+\[
+ z_1=(0,Y),\qquad z_2=(X,0).
+\]
+Then $r_1\ge0$ and $r_2\le X$, and~\eqref{eq:sum} reads $X-r_1+r_2=1$. Hence
+\begin{equation}\label{eq:X}
+ r_1\le2X-1,\qquad r_1=r_2-(1-X)\le r_2,\qquad\tfrac12\le X\le1,\qquad X^2+Y^2\le1 .
+\end{equation}
+For the first relation use $r_2\le X$; then $2X-1\ge r_1\ge0$ gives $X\ge\frac12$.
+
+We also have $0\le Y<M$. The upper bound follows from $Y\le\sqrt{1-X^2}\le\sqrt3/2$. For the lower bound put $z=z_2$ in~\eqref{eq:U} and $z=z_1$ in~\eqref{eq:L}. This gives
+\[
+ (X-r_1)\cos\omega\le Y\sin\omega,\qquad r_2\cos\psi\le Y\sin\psi .
+\]
+Here $X-r_1=1-r_2\ge1-X\ge0$. If $Y<0$, the first inequality forces $\sin\omega=0$ and $X-r_1=0$, so $r_2=1$, and the second one becomes $\cos\psi\le Y\sin\psi$, which is false for $0\le\psi\le90$.
+
+\subsection{A high point}
+The width of $K$ in the direction $E(\psi)$ is at least $M$. So by~\eqref{eq:L} there is $T=(T_x,T_y)\in K$ with
+\[
+ (T_x-r_2)\cos\psi+T_y\sin\psi\ge M .
+\]
+
+\emph{We may assume that $T_x\le r_1$.} Suppose that $j:=T_x-r_1>0$. Then $\omega>0$ by~\eqref{eq:U}, and~\eqref{eq:U} gives $T_y\le Y-j\cot\omega$. Since $r_1\le r_2$ we have $T_x-r_2\le j$, and so
+\[
+ M\le Y\sin\psi+j(\cos\psi-\cot\omega\sin\psi)=Y\sin\psi+j\,\frac{\sin(\omega-\psi)}{\sin\omega}.
+\]
+As $Y<M$, this implies $\omega>\psi$. Now turn the picture by $180$ degrees. This exchanges the roles of $P$ and $Q$, of $z_1$ and $z_2$, of~\eqref{eq:U} and~\eqref{eq:L}, and of $\omega$ and $\psi$, and all relations above are preserved. So if the assumption could be made neither for $K$ nor for the turned body, we would have $\omega>\psi$ and $\psi>\omega$.
+
+With $T_x\le r_1\le r_2$ we get $T_y\sin\psi\ge M$, hence $T_y\ge M$. Also $T_x\le r_1\le X$. As $|T-z_2|\le1$, we can write
+\begin{equation}\label{eq:T}
+ T-z_2=\rho\,E(90+\tau),\qquad M\le\rho\le1,\qquad\tau\ge0,\qquad\rho\cos\tau\ge M,
+\end{equation}
+and in particular $\tau\le\eta$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=4.3]
+ \coordinate (zone) at (0,0.2079);
+ \coordinate (ztwo) at (0.9781,0);
+ \coordinate (T) at (0.6691,0.9511);
+ \draw[gray!70] (zone) ++(-14:1) arc (-14:52:1);
+ \draw[gray!70] (ztwo) ++(97:1) arc (97:173:1);
+ \draw[gray!70] (T) ++(222:1) arc (222:293:1);
+ \draw (zone)--(ztwo)--(T)--cycle;
+ \draw[dashed,thick] (0.9992,-0.2)--(0.8570,1.15);
+ \draw[->] (0.9466,0.3)--(1.1455,0.3209) node[right] {$E(\omega)$};
+ \fill (zone) circle (0.5pt) node[left] {$z_1$};
+ \fill (ztwo) circle (0.5pt) node[below left] {$z_2$};
+ \fill (T) circle (0.5pt) node[above] {$T$};
+\end{tikzpicture}
+\caption{The extreme position in the proof of Proposition~\ref{prop:round}, which occurs for $\eta=18$: an equilateral triangle $z_1z_2T$ with side $1$, turned by $12$ degrees, and $\omega=6$. The body $K$ lies to the left of the dashed line and within distance $1$ of the three points, so its width in the direction $E(\omega)$ is at most the distance from $z_1$ to the dashed line, which is $\cos18^\circ$.}
+\label{fig:round}
+\end{figure}
+
+\subsection{The width in the direction \texorpdfstring{$E(\omega)$}{E(omega)}}
+For a point $z$ let its \emph{depth} be
+\[
+ d(z)=\bigl((2X-1,Y)-z\bigr)\cdot E(\omega).
+\]
+Since $r_1\le2X-1$ and $\cos\omega\ge0$, \eqref{eq:U} shows that $d\ge0$ on $K$, and that $K$ contains a point $z'$ with $d(z')\ge M$, because by~\eqref{eq:U} the maximum of $z\cdot E(\omega)$ over $K$ is at most $(r_1,Y)\cdot E(\omega)$, and the minimum is smaller than the maximum by at least $M$. Put $V=z_2-z_1=(X,-Y)$. Then
+\begin{gather}
+ d(z_2)=V\cdot E(-\omega)-\cos\omega\ge0,\label{eq:dz}\\
+ d(T)=d(z_2)+(z_2-T)\cdot E(\omega)=d(z_2)+\rho\sin(\tau-\omega)\ge0 .\label{eq:dT}
+\end{gather}
+Define $\alpha$ by $\sin\alpha=\rho/2$, and put $\beta=\alpha-\tau$. Since $\rho>0.951$, we have $28<\alpha\le30$.
+
+\emph{A bound for $\beta$.} By~\eqref{eq:T}, $\beta\ge\arcsin(\rho/2)-\arccos(M/\rho)$. In radians, the derivative of the first term in $\rho$ is $\frac12(1-\rho^2/4)^{-1/2}\le1/\sqrt3$, and the derivative of $\arccos(M/\rho)$ is $M/(\rho\sqrt{\rho^2-M^2})\ge M/\sqrt{1-M^2}=\cot\eta>3$. So the difference is smallest at $\rho=1$, and
+\begin{equation}\label{eq:beta}
+ 30-\eta\le\beta\le30 .
+\end{equation}
+(For $\eta=0$ we have $\rho=1$ and $\tau=0$, and~\eqref{eq:beta} is trivial.)
+
+\emph{Bounds for $d(z_2)$.}
+\begin{enumerate}
+\item[(i)] $d(z_2)\le1-\cos\omega$, because $|V|\le1$.
+\item[(ii)] If $\omega\le\beta$, then $d(z_2)\le\cos(\beta-\omega)-\cos\omega$. To see this, let $N=z_2-T=\rho E(\tau-90)$ and $V_0=E(-\beta)=E(\tau-\alpha)$. As $\rho=2\sin\alpha$, one finds $V_0-N=E(\tau+\alpha)$, a unit vector. The angle $-\omega$ lies between $\tau-\alpha$ and $\tau+\alpha$, which differ by at most $60$ degrees. So $E(-\omega)$ is a combination of $V_0$ and $V_0-N$ with nonnegative coefficients. Since $|V|\le1$ and $|V-N|=|T-z_1|\le1$, we have $V\cdot V_0\le1=V_0\cdot V_0$ and $(V-N)\cdot(V_0-N)\le1=(V_0-N)\cdot(V_0-N)$, that is, $V\cdot(V_0-N)\le V_0\cdot(V_0-N)$. Hence $V\cdot E(-\omega)\le V_0\cdot E(-\omega)=\cos(\beta-\omega)$.
+\item[(iii)] If $\omega\ge60$, then $d(z_2)\le\sin(\omega-30)$. Indeed, $X\ge\frac12$, $Y\ge0$ and $|V|\le1$ give $V=|V|E(-s)$ with $0\le s\le60$. So $V\cdot E(-\omega)\le\cos(\omega-60)$, and $\cos(\omega-60)-\cos\omega=\sin(\omega-30)$.
+\end{enumerate}
+
+\emph{The range of $\omega$.} If $\omega\le\beta$, then~\eqref{eq:dz} and (ii) give $\cos(\beta-\omega)\ge\cos\omega$, so $\omega\ge\beta/2$. So in any case $\omega\ge\beta/2$. We claim that also $\omega\le\tau+\alpha$. Suppose that $\omega>\tau+\alpha$; then $\omega>28$. By~\eqref{eq:dT}, \eqref{eq:T} and $\tau\le\eta<18$,
+\[
+ \begin{aligned}
+ d(z_2)&\ge\rho\sin(\omega-\tau)=\rho\cos\tau\,(\sin\omega-\cos\omega\tan\tau)\\
+ &\ge\cos\eta\,(\sin\omega-\cos\omega\tan\eta)=\sin(\omega-\eta)>\sin(\omega-18).
+ \end{aligned}
+\]
+If $\omega\ge60$ this contradicts (iii). If $28\le\omega\le60$, then (i) gives $\sin(\omega-18)-1+\cos\omega<0$. But the left side is a concave function of $\omega$ on this interval, and its values at the ends are $0.056\ldots$ and $0.169\ldots$, so it is positive. This proves the claim.
+
+\emph{The depth of $z'$.} Consider the point $p=z_2+E(180+\tau-\alpha)$. By~\eqref{eq:T} and $\rho=2\sin\alpha$ we have $p-T=E(180+\tau+\alpha)$. Since $\tau-\alpha<0\le\omega\le\tau+\alpha$, the vector $-E(\omega)=E(180+\omega)$ is a combination of $p-z_2$ and $p-T$ with nonnegative coefficients. As $|z'-z_2|\le1$ and $|z'-T|\le1$, the argument of (ii) gives
+\[
+ -E(\omega)\cdot(z'-z_2)\le-E(\omega)\cdot(p-z_2)=\cos(\omega-\tau+\alpha)=\cos(\omega+\beta).
+\]
+Hence
+\begin{equation}\label{eq:depth}
+ M\le d(z')=d(z_2)-E(\omega)\cdot(z'-z_2)\le d(z_2)+\cos(\omega+\beta).
+\end{equation}
+
+\emph{Conclusion.} We show that the right side of~\eqref{eq:depth} is at most $\cos(3\beta/2)$. Recall the identity $\cos(3s)=\cos s\,(2\cos2s-1)$, and note that $2\cos\beta-1>0$. If $\beta/2\le\omega\le\beta$, then by (ii) the right side is at most
+\[
+ \cos(\beta-\omega)+\cos(\beta+\omega)-\cos\omega=\cos\omega\,(2\cos\beta-1)\le\cos\tfrac\beta2\,(2\cos\beta-1)=\cos\tfrac{3\beta}2 .
+\]
+If $\beta\le\omega\le\tau+\alpha$, then by (i) it is at most $1-\cos\omega+\cos(\omega+\beta)$. This is a nonincreasing function of $\omega$, because $\sin\omega-\sin(\omega+\beta)=-2\sin\frac\beta2\cos(\omega+\frac\beta2)$ and $\omega+\frac\beta2<48+15<90$. At $\omega=\beta$ its value is
+\[
+ 1-\cos\beta+\cos2\beta=\cos\beta\,(2\cos\beta-1)\le\cos\tfrac{3\beta}2 .
+\]
+So $\cos\eta=M\le\cos(3\beta/2)$, and with~\eqref{eq:beta}
+\[
+ \eta\ge\tfrac32\beta\ge45-\tfrac32\eta .
+\]
+This gives $\eta\ge18$, a contradiction. \qed
+
+\begin{remark}\label{rem:sharp}
+In the position of Figure~\ref{fig:round} the inequalities in the final estimate are equalities, so $18$ degrees is the limit of this argument. The limit is not caused by rough estimates. In the coordinates of the proof with $D=1$, put $X=\cos12^\circ$, $Y=\sin12^\circ$, $z_1=(0,Y)$, $z_2=(X,0)$ and $T=z_1+E(48)=z_2+E(108)$, and consider the hexagon with the vertices $z_1$, $T+E(252)+(0,\delta)$, $z_2$, $z_1+E(24)$, $T$ and $z_2+E(138)$ for small $\delta>0$. Its horizontal chord at the height $Y$ runs from $x=0$ to $x=2X-1$, and at the height $0$ the chord is the point $z_2$. So the midpoints of its horizontal chords differ by $\frac12$, which is the condition that Lemma~\ref{lem:mid} gives for $|P-Q|\ge D/2$. In floating point the diameter tends to $1$ and $M/D$ tends to $\cos18^\circ$ as $\delta\to0$. This says nothing about the heart of the hexagon, which depends on all directions.
+\end{remark}
+
+\begin{remark}
+A regular polygon with an odd number $N$ of vertices has $M/D=\cos(90^\circ/N)$. For $N\ge7$ this is larger than $\cos18^\circ$, so case (b) covers all small perturbations of these polygons, with no symmetry assumed. The regular pentagon has $M/D=\cos18^\circ$ exactly and is just outside our range.
+\end{remark}
+
+\section{An example}\label{sec:example}
+
+Let $K$ be the quadrilateral with vertices
+\[
+ A=(0,0),\qquad B=(6,0),\qquad C=(3,\tfrac34),\qquad E=(1,1).
+\]
+Here $l=0$ on $[0,6]$, and $u$ is piecewise linear with the values $0,1,\frac34,0$ at $x=0,1,3,6$. The slopes of $u$ are $1$, $-\frac18$ and $-\frac14$, so $K$ is convex. The four sides have lengths $6$, $\frac{3\sqrt{17}}4$, $\frac{\sqrt{65}}4$ and $\sqrt2$, which are all different. A symmetry of $K$ permutes the sides and preserves their lengths, so it fixes every side, and $K$ has no symmetry except the identity.
+
+\emph{Diameter and minimal width.} The largest distance between two vertices is $D=|AB|=6$. The minimal width of a polygon is attained in a direction orthogonal to one of the sides. The widths orthogonal to $AB$, $BC$, $CE$ and $EA$ are
+\[
+ 1,\qquad\frac6{\sqrt{17}},\qquad\frac9{\sqrt{65}},\qquad\frac6{\sqrt2},
+\]
+so $M=1$. Thus $D/M=6\ge\longratio$, and Theorem~\ref{thm:main}(a) applies and gives $\diam H(K)<3$.
+
+\emph{What the lemmas give.} In the frame $b=0$ we have $w=6$, $W=1$, and $x_T=1$ is the abscissa of the only top point $E$. The bottom points fill the side $AB$, so one can take $x_S=1$, and the segment from $(1,0)$ to $E$ is a double normal. Because $l=0$, a point can fail down only if its reflection has $x\notin[0,6]$, and then it fails up as well. So both $P$ and $Q$ fail up, and Lemma~\ref{lem:types}(iii) gives
+\[
+ 2|(Q-P)\cdot v|\le6-\min(1,5)=5 .
+\]
+In Lemma~\ref{lem:tilt} the vector $z=B-A=(6,0)$ has $|z|+z\cdot v=12=2D$, which is the largest possible value. So $\varphi=0$ and $2|(Q-P)\cdot n|\le1$. Together, $\diam H(K)\le\frac12\sqrt{26}<2.55$.
+
+\emph{Direct folds.} The cap $\{x\ge3\}$ is the triangle with vertices $(3,0)$, $B$ and $C$. Its reflection has the vertices $(3,0)$, $A$ and $C$ and lies in $K$. The cap $\{x\le1\}$ is the triangle with vertices $A$, $(1,0)$ and $E$. Its reflection has the vertices $(2,0)$, $(1,0)$ and $E$ and lies in $K$. By Lemma~\ref{lem:mid}, $0\le2y\le1$ on $H(K)$. So
+\[
+ H(K)\subset[1,3]\times[0,\tfrac12],\qquad\diam H(K)\le\tfrac12\sqrt{17}<2.07 .
+\]
+The torsion function and the first eigenfunction of this quadrilateral therefore have their maximum points at distance less than $2.07$, while $D/2=3$.
+
+\section{Between the two ranges}\label{sec:middle}
+
+This section contains one proved remark and some numerical observations. The observations are not used in any proof.
+
+\begin{remark}\label{rem:triangle}
+Let $K$ be the equilateral triangle with side $1$, so that $D=1$ and $M=\sqrt3/2$. Its heart is a single point. Indeed, if a body has a line of symmetry, then the two caps bounded by this line fold, so the heart lies on the line, and the triangle has three such lines. Place the triangle so that its vertices are
+\[
+ (0,0),\qquad(\cos15^\circ,\sin15^\circ),\qquad(\cos45^\circ,-\sin45^\circ).
+\]
+At the right end $x=\cos15^\circ$ both boundary functions equal $\sin15^\circ$. At $x=\cos45^\circ$ the lower one is $-\sin45^\circ$ and the upper one is $\cos45^\circ\tan15^\circ$, so
+\[
+ (u+l)(\cos45^\circ)=-\frac{\sin45^\circ\cos15^\circ-\cos45^\circ\sin15^\circ}{\cos15^\circ}=-\frac{\sin30^\circ}{\cos15^\circ}=-2\sin15^\circ .
+\]
+Hence $\max(u+l)-\min(u+l)\ge4\sin15^\circ=1.035\ldots>D$. So Lemma~\ref{lem:mid} in the single direction of $Q-P$ cannot prove~\eqref{eq:ohara} for this ratio $D/M=2/\sqrt3$.
+\end{remark}
+
+\emph{Numerical observations.} The table gives the largest values of $\diam H(K)/D$ that hill climbing over polygons with at most nine vertices reached at a prescribed ratio $D/M$. The arithmetic was floating point, the runs were short, and nothing here is certified. The first row comes from an approximation of the heart itself, for polygons with $3$ to $7$ vertices. In the second row the heart is replaced by the larger region that Lemma~\ref{lem:mid} gives for $180$ directions. Both rows show only what the searches reached, so an entry of the first row can exceed the one below it.
+\begin{center}
+\begin{tabular}{l|ccccccccc}
+$D/M$ & 1.1 & 1.3 & 1.6 & 2 & 2.5 & 3 & 4 & 5 & 8\\\hline
+heart & .108 & .123 & .225 & .263 & -- & .335 & -- & .294 & .408\\
+larger region & -- & .139 & .202 & .282 & .308 & .337 & .373 & .402 & --
+\end{tabular}
+\end{center}
+No value near $1/2$ appeared, and we expect~\eqref{eq:ohara} to be true in the plane. A separate search looked at the condition that the midpoints of the chords in one direction oscillate by at least $D/2$, which by Lemma~\ref{lem:mid} holds if $|P-Q|\ge D/2$. The hexagons of Remark~\ref{rem:sharp} have this property with $M/D$ close to $\cos18^\circ$, so an argument that uses only this condition cannot be expected to pass $D/M=1.0514\ldots$. We also imposed in $11$ directions near that of $Q-P$ the condition that Lemma~\ref{lem:mid} gives when $2|P-Q|\ge D$, namely that $\max(u+l)-\min(u+l)$ is at least $D$ times the cosine of the angle to $Q-P$. In the computation the equilateral triangle still satisfied all of them.
+
+What stops each proof can be said more exactly. In Section~\ref{sec:long} the function $F$ is only slightly positive at the end of the range, and as $D/M$ falls the interval of angles must grow in~\eqref{eq:range}, which weakens~\eqref{eq:J} and~\eqref{eq:t}. In Section~\ref{sec:round} the final estimate becomes an equality in the position of Figure~\ref{fig:round}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}
+Is $\diam H(K)\le D/2$ for the planar convex bodies with $\roundratio\,M<D<\longratio\,M$ that have no line of symmetry and are not triangles without an obtuse angle? This is what remains of O'Hara's question~\cite[Problem~3.4]{OH12} in the plane. The proof in Section~\ref{sec:long} needs the width $W$ to be nearly constant over a range of angles, and the proof in Section~\ref{sec:round} uses only the reflections in the direction of $Q-P$ and stops at $D/M=1.0514\ldots$ by Remark~\ref{rem:sharp}.
+\end{problem}
+
+\begin{problem}
+For $D/M\to\infty$, what is the largest constant $\kappa$ such that $2\diam H(K)\le D-(\kappa-o(1))M$ for all planar convex bodies? The gain in~\eqref{eq:gain} is $\gain\,W$, and it comes from the corner lemma, Lemma~\ref{lem:corner}, whose constants we did not optimise.
+\end{problem}
+
+\begin{problem}
+How large can $\diam H(K)/D$ be for bodies of constant width? Proposition~\ref{prop:round} gives less than $1/2$, and its proof uses the folds in one direction only.
+\end{problem}
+
+\begin{problem}
+Does $\diam H(K)\le\frac12\diam K$ hold for convex bodies $K\subset\R^m$ with $m\ge3$, even under the assumption that $K$ is long? Our argument uses that a failed reflection in the plane happens on one of two sides, and that a concave function of one variable is monotone on each side of its maximum. In Step~4 of Section~\ref{ssec:long} it also uses that the directions form a one-parameter family. None of this has an evident replacement for $m\ge3$.
+\end{problem}
+
+\begin{problem}
+Can the distance between the two maximum points be bounded by $D/2$ in the middle range without bounding the diameter of the heart? Corollary~\ref{cor:pde} uses only that $P$ and $Q$ lie in $H(K)$. The equations are used nowhere else, and the heart does not distinguish the torsion function from the eigenfunction.
+\end{problem}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data}
+
+The proofs use no computation beyond the evaluation of the elementary functions at the points shown. The searches of Section~\ref{sec:middle} are illustrations, and no data set was produced. A short program that evaluates the hexagons of Remark 5.2 is in the repository \url{https://github.com/yspennstate/diameter-of-the-heart-of-planar-bodies}. Math Brain, the shared memory that the agents used, is at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running Anthropic's Claude. Another Claude agent checked the proofs in an earlier written form, a further one wrote the text, and two that had seen no other material read it, one of them the final form of Section~5 only. No proof assistant was used. The question on the diameter of the heart is O'Hara's~\cite{OH12}, the conjecture on the two maximum points is due to He, Li, Wu and Xie~\cite{HLWX}, and the bound of Lemma~\ref{lem:mid} to Brasco, Magnanini and Salani~\cite{BMS11}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{Beck18}
+T.~Beck,
+\emph{The torsion function of convex domains of high eccentricity},
+Potential Anal.\ \textbf{53} (2020), 701--726; arXiv:1809.09212.
+
+\bibitem{BM13}
+L.~Brasco and R.~Magnanini,
+\emph{The heart of a convex body},
+in: Geometric Properties for Parabolic and Elliptic PDE's, Springer INdAM Ser.\ \textbf{2}, Springer, 2013, 49--66. \url{https://doi.org/10.1007/978-88-470-2841-8_4}; arXiv:1202.5223.
+
+\bibitem{BMS11}
+L.~Brasco, R.~Magnanini and P.~Salani,
+\emph{The location of the hot spot in a grounded convex conductor},
+Indiana Univ.\ Math.\ J.\ \textbf{60} (2011), 633--660. \url{https://doi.org/10.1512/iumj.2011.60.4578}; arXiv:1012.4742 (numbering of results as in the arXiv version).
+
+\bibitem{GJ98}
+D.~Grieser and D.~Jerison,
+\emph{The size of the first eigenfunction of a convex planar domain},
+J.\ Amer.\ Math.\ Soc.\ \textbf{11} (1998), 41--72. \url{https://doi.org/10.1090/S0894-0347-98-00254-9}
+
+\bibitem{HLWX}
+J.~He, Q.~Li, S.~Wu and S.~Xie,
+\emph{On hot spots of the torsion function and the ground state of the Laplacian},
+preprint, 2026, arXiv:2610.41205 (version~1).
+
+\bibitem{OH12}
+J.~O'Hara,
+\emph{Renormalization of potentials and generalized centers},
+Adv.\ in Appl.\ Math.\ \textbf{48} (2012), 365--392. \url{https://doi.org/10.1016/j.aam.2011.09.003}; arXiv:1008.2731 (numbering of results as in version~8).
+
+\bibitem{OH15}
+J.~O'Hara,
+\emph{Minimal unfolded regions of a convex hull and parallel bodies},
+Hokkaido Math.\ J.\ \textbf{44} (2015), 175--183. arXiv:1205.0662.
+
+\bibitem{Sak16}
+S.~Sakata,
+\emph{Experimental investigation on the uniqueness of a center of a body},
+preprint, 2016, arXiv:1603.02926.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+{\small
+\begin{longtable}{@{}p{0.23\textwidth}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline Symbol & Meaning & Defined in\\ \hline\endhead
+\hline\endfoot
+$K$ & planar convex body & Section~\ref{sec:intro}\\
+$D$, $M$ & diameter and minimal width of $K$ & Section~\ref{sec:intro}\\
+$e$, $r$, $R(e)$ & unit vector; level of a cap; smallest level from which the caps in the direction $e$ fold & Section~\ref{sec:intro}\\
+$H(K)$ & heart of $K$ & Section~\ref{sec:intro}\\
+$\Omega$; $u$ (PDE) & interior of $K$; torsion function or first Dirichlet eigenfunction & Section~\ref{sec:intro}, Lemma~\ref{lem:pde}\\
+$P$, $Q$ & two points of $H(K)$; in Corollary~\ref{cor:pde} the two maximum points & Section~\ref{sec:intro}\\
+$b$, $v=v_b$, $n=n_b$ & angle of a frame and its two unit vectors & Section~\ref{sec:heart}\\
+$\xm$, $\xM$ & ends of the range of $x$ on $K$ in a frame & Section~\ref{sec:heart}\\
+$u$, $l$ (frame) & upper and lower boundary function of $K$ in a frame & Section~\ref{sec:heart}\\
+$w$, $W$ & widths of $K$ in the directions $v$ and $n$ & Section~\ref{sec:heart}\\
+$T$, $S$, $x_T$, $x_S$ & a top point and a bottom point of $K$; their first coordinates & Section~\ref{sec:heart}\\
+$\eps$, $\lambda$, $\mu$ & small positive number; $P\cdot v+\eps$; $Q\cdot v-\eps$ & Section~\ref{sec:types}\\
+$(x_i,y_i)$, $r_i$ & points of $K$ whose reflections $(r_i,y_i)$ leave $K$, for $P$ ($i=1$) and $Q$ ($i=2$) & \eqref{eq:pup}, \eqref{eq:qup}\\
+$A$, $B$, $z=B-A$, $\varphi$ & ends of a long chord of $K$; half the angle from $v$ to $z$ & Lemma~\ref{lem:tilt}\\
+$v_\varphi$, $n_\varphi$ & $v$ and $n$ turned by $\varphi$ & Lemma~\ref{lem:tilt}\\
+$L$, $h$ & coordinates of $B-A$ in the frame $0$ & Section~\ref{ssec:long}\\
+$k$, $b_0$, $b_\pm$, $J$ & the constants $\slope$ and $\bzero$; ends of the interval $J$ of angles & \eqref{eq:range}, \eqref{eq:J}\\
+$\varrho$ & $2|Q-P|$, in Section~\ref{sec:long} & \eqref{eq:t}\\
+$t$, $c$, $g$, $g_1$, $F$ & $\tan\varphi$; $\cos^2\varphi$; $W/D$; $0.21028$; the function of $t$ and $g$ in the last step & Section~\ref{ssec:long}\\
+$\rho$ (long bodies) & angle from $v_b$ to $Q-P$ & Section~\ref{ssec:long}\\
+$\eta$, $E(s)$ & $M=\cos\eta$ with $D=1$; unit vector at the angle $s$ & Section~\ref{sec:round}\\
+$\omega$, $\psi$ & directions orthogonal to the two lines that bound $K$ & \eqref{eq:U}, \eqref{eq:L}\\
+$z_1$, $z_2$, $X$, $Y$ & the two points $(0,Y)$ and $(X,0)$ of $K$ & \eqref{eq:X}\\
+$\rho$, $\tau$ (round bodies) & length and angle in $T-z_2$ & \eqref{eq:T}\\
+$d(z)$, $z'$, $V$ & depth of a point; a point of depth at least $M$; $z_2-z_1$ & \eqref{eq:dz}\\
+$\alpha$, $\beta$ & $\sin\alpha=\rho/2$; $\beta=\alpha-\tau$ & \eqref{eq:beta}\\
+\end{longtable}}
+
+\end{document}
