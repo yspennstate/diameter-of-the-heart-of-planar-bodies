@@ -1,5 +1,7 @@
 # On the diameter of the heart of a planar convex body
 
+Zenodo: [doi:10.5281/zenodo.25565473](https://doi.org/10.5281/zenodo.25565473) (all versions).
+
 Yitzchak Shmalo
 
 The heart of a convex body K, also called its minimal unfolded region, is the set of points that no folding argument can
