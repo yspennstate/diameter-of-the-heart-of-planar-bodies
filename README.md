@@ -17,5 +17,5 @@ The proofs are elementary and use reflections only.
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `hexagon_check.py`: floating-point check of the hexagons in Remark 5.2 (Python 3, no packages).
